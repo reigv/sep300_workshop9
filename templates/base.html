@@ -29,6 +29,22 @@
             <button type="submit">Logout</button>
         </form>
 
+    {% elif session.get("student") %}
+
+        <a href="{{ url_for('students_page') }}">
+            My Grades
+        </a>
+
+        <span class="faculty-name">
+            Logged in as: {{ session["student"] }}
+        </span>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST"
+              class="logout-form">
+            <button type="submit">Logout</button>
+        </form>
+
     {% else %}
 
         <a href="{{ url_for('login') }}">Login</a>
